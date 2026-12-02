@@ -1,0 +1,84 @@
+{
+ "description": "Starting points for finding data, from OpenTelemetry semantic conventions and common Splunk practice. No estate names. The agent checks which of these exist for the case (a metric with data for the service's pods, a field present in its logs) and uses only those; a pack adds its own names under the same keys (pack field 'conventions'), ahead of these.",
+ "pod_signals": {
+  "restarts": [
+   "k8s.container.restarts"
+  ],
+  "memory": [
+   "container.memory.working_set",
+   "container.memory.usage",
+   "k8s.pod.memory.working_set",
+   "k8s.pod.memory.usage"
+  ],
+  "memory_limit": [
+   "k8s.container.memory_limit"
+  ],
+  "cpu": [
+   "container.cpu.usage",
+   "container.cpu.utilization",
+   "k8s.pod.cpu.usage"
+  ],
+  "cpu_limit": [
+   "k8s.container.cpu_limit"
+  ],
+  "cpu_throttled": [
+   "container.cpu.throttling_data.throttled_time",
+   "container.cpu.throttled_time"
+  ],
+  "ready": [
+   "k8s.container.ready"
+  ]
+ },
+ "node_signals": {
+  "node_ready": [
+   "k8s.node.condition_ready"
+  ],
+  "node_memory_pressure": [
+   "k8s.node.condition_memory_pressure"
+  ],
+  "node_memory": [
+   "k8s.node.memory.working_set",
+   "k8s.node.memory.usage"
+  ],
+  "node_cpu": [
+   "k8s.node.cpu.usage",
+   "k8s.node.cpu.utilization"
+  ]
+ },
+ "log": {
+  "level_fields": [
+   "severity",
+   "level",
+   "log.level",
+   "severity_text",
+   "loglevel"
+  ],
+  "error_levels": [
+   "error",
+   "fatal",
+   "critical",
+   "warn",
+   "warning"
+  ],
+  "error_type_fields": [
+   "error.type",
+   "exception.type"
+  ],
+  "signature_fields": [
+   "event.name",
+   "event",
+   "error.type",
+   "exception.type"
+  ],
+  "service_fields": [
+   "service.name",
+   "source",
+   "k8s.container.name"
+  ],
+  "environment_fields": [
+   "deployment.environment",
+   "deployment.environment.name"
+  ],
+  "signature_note": "Names only, never message text: raw log text does not reach the model (the same rule the model's own searches follow). An estate whose logs carry no event or error name can add a field through a pack; without one the signature is the punctuation pattern of the event."
+ }
+}
